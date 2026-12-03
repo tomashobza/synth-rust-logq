@@ -1,0 +1,38 @@
+[package]
+name = "logq-server"
+description = "HTTP ingest and query server for logq"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "logq-server"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+axum-server.workspace = true
+clap.workspace = true
+logq-core.workspace = true
+logq-query.workspace = true
+logq-store.workspace = true
+rustls.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+rcgen.workspace = true
+reqwest.workspace = true
+tempfile.workspace = true
+tower.workspace = true
+
+[lints]
+workspace = true
