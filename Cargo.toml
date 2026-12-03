@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/logq-core"]
+members = ["crates/logq-core", "crates/logq-query"]
 
 [workspace.package]
 version = "0.1.0"

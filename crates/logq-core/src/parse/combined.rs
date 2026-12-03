@@ -103,7 +103,7 @@ impl<'a> Scanner<'a> {
     }
 }
 
-fn dash_or<'a>(s: &'a str) -> Option<&'a str> {
+fn dash_or(s: &str) -> Option<&str> {
     (s != "-" && !s.is_empty()).then_some(s)
 }
 

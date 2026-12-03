@@ -21,3 +21,5 @@ pub use parse::{Format, LineParser, ParseError};
 pub use record::{Level, LogRecord, TIME_FIELD};
 pub use time::Timestamp;
 pub use value::{FieldType, Value};
+pub mod scan;
+pub use scan::{FieldHint, ScanFilter, TimeRange};

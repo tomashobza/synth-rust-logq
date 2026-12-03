@@ -362,7 +362,7 @@ mod tests {
 
     #[test]
     fn structural_order_is_total() {
-        let mut vals = vec![
+        let mut vals = [
             Value::Str("b".into()),
             Value::Float(f64::NAN),
             Value::Int(3),

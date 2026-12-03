@@ -143,9 +143,9 @@ impl Timestamp {
             c.year, c.month, c.day, c.hour, c.minute, c.second
         );
         if c.nanos != 0 {
-            if c.nanos % 1_000_000 == 0 {
+            if c.nanos.is_multiple_of(1_000_000) {
                 out.push_str(&format!(".{:03}", c.nanos / 1_000_000));
-            } else if c.nanos % 1_000 == 0 {
+            } else if c.nanos.is_multiple_of(1_000) {
                 out.push_str(&format!(".{:06}", c.nanos / 1_000));
             } else {
                 out.push_str(&format!(".{:09}", c.nanos));
