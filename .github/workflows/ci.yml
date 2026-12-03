@@ -85,7 +85,7 @@ jobs:
           - target: x86_64-unknown-linux-musl
             apt: musl-tools
           - target: aarch64-unknown-linux-gnu
-            apt: gcc-aarch64-linux-gnu
+            apt: gcc-aarch64-linux-gnu libc6-dev-arm64-cross
     env:
       # ring compiles C/asm, so cross targets need a matching C compiler and linker
       CC_x86_64_unknown_linux_musl: musl-gcc
