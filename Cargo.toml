@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = ["crates/logq-core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://example.invalid/rust-logq"
+publish = false
+
+[workspace.dependencies]
+logq-core = { path = "crates/logq-core" }
+logq-query = { path = "crates/logq-query" }
+logq-store = { path = "crates/logq-store" }
+logq-server = { path = "crates/logq-server" }
+
+anyhow = "1.0"
+assert_cmd = "2.2"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "tracing"] }
+axum-server = { version = "0.9", default-features = false, features = ["tls-rustls-ring"] }
+clap = { version = "4.6", features = ["derive", "env"] }
+crc32fast = "1.5"
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+lz4_flex = { version = "0.14", default-features = false, features = ["std", "safe-encode", "safe-decode"] }
+predicates = "3.1"
+proptest = "1.12"
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+regex = "1.13"
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+tempfile = "3.27"
+thiserror = "2.0"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "signal", "time", "sync"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "ansi"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+
+[profile.bench]
+debug = true
