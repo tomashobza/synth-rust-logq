@@ -23,4 +23,4 @@ pub use time::Timestamp;
 pub use value::{FieldType, Value};
 pub mod scan;
 pub use scan::{FieldHint, ScanFilter, TimeRange};
-// bench: 1796393383962
+// bench: 1796393697134
